@@ -5,6 +5,10 @@
 			{
 				"plugin": "saved-prompts",
 				"version": "0.1.1"
+			},
+			{
+				"plugin": "dbx-mcp",
+				"version": "0.1.0"
 			}
 		],
 		"problems": []
