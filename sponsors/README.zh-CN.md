@@ -7,21 +7,21 @@ Vetta 桌面端和官网展示的赞助商都在这里配置，改动不需要�
 ```
 sponsors/<id>/
   sponsor.json
-  logo-light.svg   浅色背景用
-  logo-dark.svg    深色背景用
-  icon.svg         方形图标，仅有 provider 时需要
+  icon.svg         图标，桌面端用
+  logo-light.svg   带文字的 Logo，官网浅色背景用
+  logo-dark.svg    带文字的 Logo，官网深色背景用
 ```
 
 图片可用 SVG 或 PNG，Logo 最大 64 KB，图标最大 8 KB。字段写法参考 [`modelgo/sponsor.json`](modelgo/sponsor.json)。
 
 - `draft: true` 时不发布。材料齐全、日期确认后再去掉。
 - `startsAt`、`endsAt` 必须带时区。到期自动撤下，不用再改配置。
-- `placements` 里没写的位置不展示：`provider-card` 模型设置页，`update` 更新弹窗，`welcome` 新会话页角落的一次性卡片，`homepage` 官网首页。
+- `placements` 里没写的位置不展示：`provider-card` 模型设置页的「赞助供应商」，`update` 更新弹窗，`welcome` 新会话页角落的一次性卡片，`homepage` 官网首页。
 - `offer` 可省略，用于突出优惠。
 
 ## 模型供应商
 
-加上 `provider` 后，它会出现在 Vetta 的内置供应商列表里：
+加上 `provider` 后，用户可以在「赞助供应商」里直接填 Key 启用；不加则只有一行介绍和链接：
 
 ```json
 "provider": {

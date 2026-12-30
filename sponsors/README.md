@@ -7,21 +7,21 @@ The sponsors shown in Vetta for desktop and on the website are configured here. 
 ```
 sponsors/<id>/
   sponsor.json
-  logo-light.svg   for light backgrounds
-  logo-dark.svg    for dark backgrounds
-  icon.svg         square, only needed with a provider
+  icon.svg         used in Vetta for desktop
+  logo-light.svg   logo with the name, for the website on light backgrounds
+  logo-dark.svg    logo with the name, for the website on dark backgrounds
 ```
 
 Pictures can be SVG or PNG, up to 64 KB for logos and 8 KB for the icon. See [`modelgo/sponsor.json`](modelgo/sponsor.json) for the fields.
 
 - `draft: true` keeps a sponsor unpublished. Remove it once the material and the dates are final.
 - `startsAt` and `endsAt` need a UTC offset. A sponsor disappears by itself when it ends.
-- A sponsor is only shown in the `placements` it lists: `provider-card` is the model settings page, `update` the update dialog, `welcome` a one-time card in the corner of the new session page, `homepage` the website.
+- A sponsor is only shown in the `placements` it lists: `provider-card` is the sponsored providers section in model settings, `update` the update dialog, `welcome` a one-time card in the corner of the new session page, `homepage` the website.
 - `offer` is optional and highlights a promotion.
 
 ## Model provider
 
-A `provider` adds the sponsor to the built-in providers in Vetta:
+With a `provider`, people can enter a key and enable the sponsor right in that section. Without one it is only a line with a link:
 
 ```json
 "provider": {

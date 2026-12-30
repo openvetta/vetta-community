@@ -12,7 +12,6 @@ const VALID = {
 	startsAt: "2027-01-05T00:00:00+08:00",
 	endsAt: "2027-02-05T00:00:00+08:00",
 	tagline: { zh: "一句话", en: "One line" },
-	description: { zh: "介绍", en: "About" },
 	placements: { welcome: { url: "https://acme.test/?from=welcome" } },
 };
 
@@ -21,7 +20,7 @@ async function build(t, source, { files = {}, options } = {}) {
 	t.after(() => rm(root, { recursive: true, force: true }));
 	await mkdir(join(root, "builder"));
 	await mkdir(join(root, "acme"));
-	const all = { "sponsor.json": JSON.stringify(source), "logo-light.svg": SVG, "logo-dark.svg": SVG, ...files };
+	const all = { "sponsor.json": JSON.stringify(source), "icon.svg": SVG, "logo-light.svg": SVG, "logo-dark.svg": SVG, ...files };
 	for (const [name, content] of Object.entries(all)) {
 		if (content !== null) await writeFile(join(root, "acme", name), content);
 	}
@@ -43,7 +42,7 @@ test("leaves drafts out unless asked", async (t) => {
 	assert.equal("draft" in preview.sponsors[0], false);
 });
 
-test("a provider needs a supported protocol, https and an icon", async (t) => {
+test("a provider needs a supported protocol and https", async (t) => {
 	const provider = {
 		id: "acme",
 		name: "Acme",
@@ -51,12 +50,10 @@ test("a provider needs a supported protocol, https and an icon", async (t) => {
 		baseUrl: "https://api.acme.test/v1",
 		url: "https://acme.test",
 	};
-	const files = { "icon.svg": SVG };
-	assert.equal((await build(t, { ...VALID, provider }, { files })).sponsors[0].provider.id, "acme");
-	await assert.rejects(build(t, { ...VALID, provider }), /icon\.svg/);
-	await assert.rejects(build(t, { ...VALID, provider: { ...provider, api: "soap" } }, { files }), /provider\.api/);
+	assert.equal((await build(t, { ...VALID, provider })).sponsors[0].provider.id, "acme");
+	await assert.rejects(build(t, { ...VALID, provider: { ...provider, api: "soap" } }), /provider\.api/);
 	await assert.rejects(
-		build(t, { ...VALID, provider: { ...provider, baseUrl: "http://api.acme.test" } }, { files }),
+		build(t, { ...VALID, provider: { ...provider, baseUrl: "http://api.acme.test" } }),
 		/provider\.baseUrl/,
 	);
 });
@@ -72,6 +69,11 @@ for (const [name, change, expected] of [
 		await assert.rejects(build(t, { ...VALID, ...change }), expected);
 	});
 }
+
+test("refuses a missing or oversized icon", async (t) => {
+	await assert.rejects(build(t, VALID, { files: { "icon.svg": null } }), /icon\.svg/);
+	await assert.rejects(build(t, VALID, { files: { "icon.svg": "x".repeat(8193) } }), /8 KB/);
+});
 
 test("refuses a missing dark logo", async (t) => {
 	await assert.rejects(build(t, VALID, { files: { "logo-dark.svg": null } }), /logo-dark/);

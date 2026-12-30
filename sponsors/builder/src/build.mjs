@@ -9,10 +9,10 @@ export const PROVIDER_APIS = ["openai-completions", "openai-responses", "anthrop
 
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const MAX_LOGO_BYTES = 64 * 1024;
-// Saved into the user's model settings once the provider is enabled, so it stays small.
+// Also saved into the user's model settings when they enable the provider, so it stays small.
 const MAX_ICON_BYTES = 8 * 1024;
 const TOP_LEVEL = new Set([
-	"id", "name", "draft", "startsAt", "endsAt", "tagline", "description", "offer", "placements", "provider",
+	"id", "name", "draft", "startsAt", "endsAt", "tagline", "offer", "placements", "provider",
 ]);
 
 /**
@@ -60,19 +60,19 @@ async function readSponsor(root, folder, includeDrafts) {
 		startsAt: source.startsAt,
 		endsAt: source.endsAt,
 		tagline: localized(source.tagline, "tagline"),
-		description: localized(source.description, "description"),
 		...(source.offer ? { offer: localized(source.offer, "offer") } : {}),
+		icon: await image(dir, "icon", MAX_ICON_BYTES),
 		logo: {
 			light: await image(dir, "logo-light", MAX_LOGO_BYTES),
 			dark: await image(dir, "logo-dark", MAX_LOGO_BYTES),
 		},
 		placements,
-		...(source.provider ? { provider: await provider(source.provider, dir) } : {}),
+		...(source.provider ? { provider: provider(source.provider) } : {}),
 	};
 	return source.draft && !includeDrafts ? null : sponsor;
 }
 
-async function provider(source, dir) {
+function provider(source) {
 	check(ID.test(source.id ?? ""), "provider.id must be lowercase kebab-case");
 	check(PROVIDER_APIS.includes(source.api), `provider.api must be one of ${PROVIDER_APIS.join(", ")}`);
 	https(source.baseUrl, "provider.baseUrl");
@@ -83,7 +83,6 @@ async function provider(source, dir) {
 		api: source.api,
 		baseUrl: source.baseUrl,
 		url: source.url,
-		icon: await image(dir, "icon", MAX_ICON_BYTES),
 	};
 }
 
