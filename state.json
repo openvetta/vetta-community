@@ -1,7 +1,57 @@
 {
 	"schemaVersion": 1,
-	"owners": {},
-	"versions": {},
-	"repositories": {},
-	"presentations": {}
+	"owners": {
+		"saved-prompts": 1517477041
+	},
+	"versions": {
+		"saved-prompts": {
+			"0.1.0": "1d12d41f851eb9049373830c49d9ba928a85fc958cd60437b893acf68c27f365"
+		}
+	},
+	"repositories": {
+		"1517477041": {
+			"nodeId": "R_kgDOWnLcsQ",
+			"repo": "openvetta/plugins",
+			"assets": {
+				"RA_kwDOWnLcsc45wGDb@2026-12-30T02:31:49Z": {
+					"name": "saved-prompts-0.1.0.vettapkg",
+					"url": "https://github.com/openvetta/plugins/releases/download/saved-prompts-v0.1.0/saved-prompts-0.1.0.vettapkg",
+					"id": "saved-prompts",
+					"version": "0.1.0",
+					"sha256": "1d12d41f851eb9049373830c49d9ba928a85fc958cd60437b893acf68c27f365",
+					"pluginApiVersion": "^2.23.0",
+					"permissions": [
+						"ui.slot.composer-action",
+						"ui.slot.activity-tab",
+						"ui.slot.workspace-view",
+						"conversation.draft.read",
+						"conversation.draft.write",
+						"storage.read",
+						"storage.write"
+					],
+					"commands": []
+				}
+			}
+		}
+	},
+	"presentations": {
+		"RA_kwDOWnLcsc45wGDb@2026-12-30T02:31:49Z": {
+			"name": "Saved Prompts",
+			"description": "Keep the prompts you use often, and drop them into the composer in two clicks.",
+			"i18n": {
+				"en": {
+					"name": "Saved Prompts",
+					"description": "Keep the prompts you use often, and drop them into the composer in two clicks."
+				},
+				"zh": {
+					"name": "常用提示词",
+					"description": "存下常说的话，点两下就放进输入框。"
+				}
+			},
+			"icon": {
+				"extension": ".svg",
+				"base64": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjEuNzUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTcgM2gxMGEzIDMgMCAwIDEgMyAzdjEzLjJhMS4zIDEuMyAwIDAgMS0yIDEuMWwtNC45LTMuMWEyIDIgMCAwIDAtMi4yIDBMNiAyMC4zYTEuMyAxLjMgMCAwIDEtMi0xLjFWNmEzIDMgMCAwIDEgMy0zWiIvPjxwYXRoIGQ9Ik04LjUgOGg3TTguNSAxMmg0Ii8+PC9zdmc+Cg=="
+			}
+		}
+	}
 }

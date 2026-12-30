@@ -1,1 +1,12 @@
-{}
+{
+	"1517477041": {
+		"repo": "openvetta/plugins",
+		"listed": [
+			{
+				"plugin": "saved-prompts",
+				"version": "0.1.0"
+			}
+		],
+		"problems": []
+	}
+}
