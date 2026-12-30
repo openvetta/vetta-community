@@ -1,0 +1,12 @@
+{
+  "ids": [
+    "browser", "comfyui-media-provider", "content-creation", "git", "image-gen", "media-viewer", "office-viewer",
+    "open-in-app", "preset-agent", "prompt-optimizer", "remotion-renderer", "svg-viewer", "vetta-actions", "vetta-ui-design",
+    "feishu", "cli-proxy-api", "vetta-billion-context", "notion", "baizhi-agent-toolkit", "cloudflare-developer-platform",
+    "xlsx", "docx", "pdf", "remotion-best-practices", "deed-page", "build-apple-apps", "gh-workbench", "rea", "ego",
+    "web-access", "vetta-memory", "vetta-generative-ui", "generation-speed", "chart-renderer", "side-chat",
+    "vetta-theme-pack", "bug-report", "ppt-toolbox", "seo-geo-observatory", "docker-console", "dbx-observatory",
+    "google-drive", "vetta-mail"
+  ],
+  "prefixes": ["vetta-", "openvetta-"]
+}

@@ -1,0 +1,94 @@
+# Rebuilds the plugin index from every public repository tagged vetta-plugin.
+# The index lives on `plugins-index`, which is all Vetta downloads; what earlier
+# runs learned lives on `plugins-state`.
+name: plugins-index
+
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  push:
+    branches: [main]
+    paths: ["plugins/**"]
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      allow_shrink:
+        description: Publish even if more than half of the plugins disappear
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: plugins-index
+  cancel-in-progress: false
+
+jobs:
+  index:
+    if: github.event_name != 'issues' || startsWith(github.event.issue.title, '[plugin]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      issues: write
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+        working-directory: plugins/indexer
+      - name: Open the generated branches
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for branch in plugins-index plugins-state; do
+            if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
+              git fetch --depth=1 origin "$branch"
+              git worktree add -B "$branch" "$RUNNER_TEMP/$branch" FETCH_HEAD
+            else
+              git worktree add --orphan -b "$branch" "$RUNNER_TEMP/$branch"
+            fi
+          done
+      - name: Collect requests
+        # Every open request, not only the one that started this run: queued runs replace each other.
+        env:
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh issue list --state open --limit 100 --json number,title,body \
+            --jq '[.[] | select(.title | startswith("[plugin]"))]' > "$RUNNER_TEMP/issues.json"
+      - name: Build
+        env:
+          ALLOW_SHRINK: ${{ inputs.allow_shrink }}
+        run: |
+          args=(--index "$RUNNER_TEMP/plugins-index" --state "$RUNNER_TEMP/plugins-state" --issues "$RUNNER_TEMP/issues.json")
+          if [ "$ALLOW_SHRINK" = "true" ]; then args+=(--allow-shrink); fi
+          node plugins/indexer/src/main.mjs "${args[@]}"
+      - name: Publish
+        # State first: ownership must never lag behind what users can already install.
+        run: |
+          for branch in plugins-state plugins-index; do
+            cd "$RUNNER_TEMP/$branch"
+            git add -A
+            if git diff --cached --quiet; then continue; fi
+            git commit -q -m "chore: update $branch"
+            git push -q origin "$branch"
+          done
+      - name: Reply
+        env:
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir "$RUNNER_TEMP/replies"
+          node plugins/indexer/src/reply.mjs "$RUNNER_TEMP/issues.json" "$RUNNER_TEMP/plugins-state/report.json" "$RUNNER_TEMP/replies"
+          for reply in "$RUNNER_TEMP"/replies/*.md; do
+            [ -e "$reply" ] || continue
+            issue="$(basename "$reply" .md)"
+            gh issue comment "$issue" --body-file "$reply"
+            gh issue close "$issue"
+          done

@@ -1,0 +1,12 @@
+name: 收录插件 / List a plugin
+description: 立即检查你的仓库，不用等定时任务。Check your repository now instead of waiting for the next run.
+title: "[plugin] "
+body:
+  - type: input
+    id: repository
+    attributes:
+      label: Repository
+      description: 仓库要公开，带 vetta-plugin topic，并在 Release 里附上 .vettapkg。Public, tagged vetta-plugin, with a .vettapkg in a release.
+      placeholder: owner/repo
+    validations:
+      required: true

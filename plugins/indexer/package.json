@@ -1,0 +1,14 @@
+{
+  "name": "vetta-community-plugin-indexer",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "index": "node src/main.mjs"
+  },
+  "dependencies": {
+    "@vetta-org/plugin-sdk": "0.3.30",
+    "adm-zip": "0.5.16"
+  }
+}
