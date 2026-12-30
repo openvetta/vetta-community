@@ -169,8 +169,67 @@
           }
         }
       ]
+    },
+    {
+      "type": "plugin",
+      "slug": "vercel-console",
+      "name": "Vercel",
+      "description": "See what is live on Vercel, find out why a deployment failed, and let your agent fix it, publish or roll back with your approval.",
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "author": "openvetta",
+      "trust": "official",
+      "detail": {
+        "meta": [
+          {
+            "key": "repository",
+            "value": "https://github.com/openvetta/plugins"
+          }
+        ],
+        "i18n": {
+          "zh": {
+            "name": "Vercel",
+            "description": "看清 Vercel 上线了什么、部署为什么失败，让 Agent 来修，发布和回滚都由你批准。"
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/vercel-console"
+      },
+      "releases": [
+        {
+          "version": "0.1.0",
+          "minAppVersion": "0.6.79",
+          "pluginApiVersion": "^2.23.0",
+          "permissions": [
+            "ui.slot.workspace-view",
+            "ui.slot.activity-tab",
+            "ui.slot.message",
+            "agent.command.run",
+            "agent.session.read",
+            "agent.session.write",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.hooks.register",
+            "agent.hookHandler.execute",
+            "agent.skills.control",
+            "fs.read",
+            "storage.read",
+            "storage.write",
+            "notifications.system",
+            "shell.openExternal"
+          ],
+          "commands": [
+            "vercel"
+          ],
+          "artifact": {
+            "url": "https://github.com/openvetta/plugins/releases/download/vercel-console-v0.1.0/vercel-console-0.1.0.vettapkg",
+            "sha256": "ed10446d5b11d63ea79073c610023c5a6479e579cabf7b31539622a6af2f38b9"
+          }
+        }
+      ]
     }
   ],
   "blocked": [],
-  "marketplaceVersion": "20261230.0726-606d0408838d"
+  "marketplaceVersion": "20261230.0910-0c5f20ca3f44"
 }
