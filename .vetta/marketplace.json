@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 3,
+  "name": "vetta-community",
+  "displayName": "Vetta Community",
+  "repository": "https://github.com/openvetta/vetta-community",
+  "minAppVersion": "0.6.79",
+  "abilities": [],
+  "blocked": [],
+  "marketplaceVersion": "20261230.0208-92914a9998ed"
+}
