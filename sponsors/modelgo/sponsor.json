@@ -17,5 +17,12 @@
     "update": { "url": "https://modelgo.ai/?utm_source=openvetta&utm_medium=sponsorship&utm_campaign=app&utm_adgroup=update" },
     "welcome": { "url": "https://modelgo.ai/?utm_source=openvetta&utm_medium=sponsorship&utm_campaign=app&utm_adgroup=welcome" },
     "homepage": { "url": "https://modelgo.ai/?utm_source=openvetta&utm_medium=sponsorship&utm_campaign=website&utm_adgroup=homepage" }
+  },
+  "provider": {
+    "id": "modelgo",
+    "name": "ModelGo",
+    "api": "openai-completions",
+    "baseUrl": "https://api.modelgo.ai/v1",
+    "url": "https://modelgo.ai/?utm_source=openvetta&utm_medium=sponsorship&utm_campaign=app&utm_adgroup=provider"
   }
 }
