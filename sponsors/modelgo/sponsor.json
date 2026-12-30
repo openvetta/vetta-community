@@ -1,8 +1,7 @@
 {
   "id": "modelgo",
   "name": "ModelGo",
-  "draft": true,
-  "startsAt": "2027-01-05T00:00:00+08:00",
+  "startsAt": "2026-12-30T00:00:00+08:00",
   "endsAt": "2027-02-05T00:00:00+08:00",
   "tagline": {
     "zh": "一个 API Key 调用全球主流大模型",
