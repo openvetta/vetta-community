@@ -4,7 +4,61 @@
   "displayName": "Vetta Community",
   "repository": "https://github.com/openvetta/vetta-community",
   "minAppVersion": "0.6.79",
-  "abilities": [],
+  "abilities": [
+    {
+      "type": "plugin",
+      "slug": "saved-prompts",
+      "name": "Saved Prompts",
+      "description": "Keep the prompts you use often, and drop them into the composer in two clicks.",
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "author": "openvetta",
+      "trust": "official",
+      "category": "Productivity",
+      "categoryI18n": {
+        "zh": "效率",
+        "en": "Productivity"
+      },
+      "detail": {
+        "meta": [
+          {
+            "key": "repository",
+            "value": "https://github.com/openvetta/plugins"
+          }
+        ],
+        "i18n": {
+          "zh": {
+            "name": "常用提示词",
+            "description": "存下常说的话，点两下就放进输入框。"
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/saved-prompts"
+      },
+      "releases": [
+        {
+          "version": "0.1.0",
+          "minAppVersion": "0.6.79",
+          "pluginApiVersion": "^2.23.0",
+          "permissions": [
+            "ui.slot.composer-action",
+            "ui.slot.activity-tab",
+            "ui.slot.workspace-view",
+            "conversation.draft.read",
+            "conversation.draft.write",
+            "storage.read",
+            "storage.write"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/openvetta/plugins/releases/download/saved-prompts-v0.1.0/saved-prompts-0.1.0.vettapkg",
+            "sha256": "1d12d41f851eb9049373830c49d9ba928a85fc958cd60437b893acf68c27f365"
+          }
+        }
+      ]
+    }
+  ],
   "blocked": [],
-  "marketplaceVersion": "20261230.0208-92914a9998ed"
+  "marketplaceVersion": "20261230.0232-44dadd1dfdd2"
 }
