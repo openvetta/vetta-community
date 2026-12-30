@@ -8,10 +8,6 @@
     "zh": "一个 API Key 调用全球主流大模型",
     "en": "One API key for the world's leading models"
   },
-  "offer": {
-    "zh": "注册即享 5 折 DeepSeek V4.1 Flash 1214 最新版，首充最高享 25 美元奖励",
-    "en": "Sign up for 50% off the latest DeepSeek V4.1 Flash 1214, and up to $25 in bonus credit on your first top-up"
-  },
   "placements": {
     "provider-card": { "url": "https://modelgo.ai/?utm_source=openvetta&utm_medium=sponsorship&utm_campaign=app&utm_adgroup=provider-card" },
     "update": { "url": "https://modelgo.ai/?utm_source=openvetta&utm_medium=sponsorship&utm_campaign=app&utm_adgroup=update" },

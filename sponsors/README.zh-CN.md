@@ -16,8 +16,18 @@ sponsors/<id>/
 
 - `draft: true` 时不发布。材料齐全、日期确认后再去掉。
 - `startsAt`、`endsAt` 必须带时区。到期自动撤下，不用再改配置。
-- `placements` 里没写的位置不展示：`provider-card` 模型设置页的「赞助供应商」，`update` 更新弹窗，`welcome` 新会话页角落的一次性卡片，`homepage` 官网首页。
-- `offer` 可省略，用于突出优惠。
+- `order` 可省略，整数，小的排前面；不写的排在后面，按开始时间先后。除 `welcome` 外都按这个顺序。
+- `placements` 里没写的位置不展示：`provider-card` 模型设置页的「赞助供应商」，`update` 更新弹窗，`welcome` 新会话页的一次性提示（多家时并列，随机排序，一次最多 3 家，其余下次启动再介绍），`homepage` 官网首页。
+- `tagline` 是默认的一句话介绍。某个位置想用别的说法（例如写优惠），在该位置加 `text`，中英文都要写；官网只展示 Logo，不用文案。
+
+```json
+"placements": {
+  "welcome": {
+    "url": "https://acme.com/?utm_adgroup=welcome",
+    "text": { "zh": "新用户首月五折", "en": "Half price for the first month" }
+  }
+}
+```
 
 ## 模型供应商
 

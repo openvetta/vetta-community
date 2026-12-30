@@ -16,8 +16,18 @@ Pictures can be SVG or PNG, up to 64 KB for logos and 8 KB for the icon. See [`m
 
 - `draft: true` keeps a sponsor unpublished. Remove it once the material and the dates are final.
 - `startsAt` and `endsAt` need a UTC offset. A sponsor disappears by itself when it ends.
-- A sponsor is only shown in the `placements` it lists: `provider-card` is the sponsored providers section in model settings, `update` the update dialog, `welcome` a one-time card in the corner of the new session page, `homepage` the website.
-- `offer` is optional and highlights a promotion.
+- `order` is optional, a whole number, lowest first. Sponsors without it follow, earliest start first. Every place except `welcome` uses this order.
+- A sponsor is only shown in the `placements` it lists: `provider-card` is the sponsored providers section in model settings, `update` the update dialog, `welcome` a one-time notice on the new session page, `homepage` the website. `welcome` lists up to three sponsors together in random order and introduces the rest on the next launch.
+- `tagline` is the default one-line description. To say something else in one place, such as a promotion, add a `text` there in both languages. The website only shows the logo.
+
+```json
+"placements": {
+  "welcome": {
+    "url": "https://acme.com/?utm_adgroup=welcome",
+    "text": { "zh": "新用户首月五折", "en": "Half price for the first month" }
+  }
+}
+```
 
 ## Model provider
 

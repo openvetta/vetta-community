@@ -12,7 +12,7 @@ const MAX_LOGO_BYTES = 64 * 1024;
 // Also saved into the user's model settings when they enable the provider, so it stays small.
 const MAX_ICON_BYTES = 8 * 1024;
 const TOP_LEVEL = new Set([
-	"id", "name", "draft", "startsAt", "endsAt", "tagline", "offer", "placements", "provider",
+	"id", "name", "draft", "order", "startsAt", "endsAt", "tagline", "placements", "provider",
 ]);
 
 /**
@@ -36,7 +36,9 @@ export async function buildSponsors(root, { includeDrafts = false } = {}) {
 		}
 	}
 	if (errors.length > 0) throw new Error(errors.join("\n"));
-	return { schemaVersion: SCHEMA_VERSION, sponsors };
+	// The order sponsors are shown in: explicit order first, then whoever started first.
+	sponsors.sort((a, b) => a.order - b.order || a.startsAt - b.startsAt);
+	return { schemaVersion: SCHEMA_VERSION, sponsors: sponsors.map(({ sponsor }) => sponsor) };
 }
 
 async function readSponsor(root, folder, includeDrafts) {
@@ -45,6 +47,7 @@ async function readSponsor(root, folder, includeDrafts) {
 	for (const key of Object.keys(source)) check(TOP_LEVEL.has(key), `unknown field "${key}"`);
 	check(source.id === folder && ID.test(folder), "id must match the folder name, in lowercase kebab-case");
 	check(source.draft === undefined || typeof source.draft === "boolean", "draft must be true or false");
+	check(source.order === undefined || Number.isInteger(source.order), "order must be a whole number");
 	const startsAt = date(source.startsAt, "startsAt");
 	const endsAt = date(source.endsAt, "endsAt");
 	check(startsAt < endsAt, "endsAt must be after startsAt");
@@ -53,6 +56,10 @@ async function readSponsor(root, folder, includeDrafts) {
 	for (const [key, value] of Object.entries(placements)) {
 		check(PLACEMENTS.includes(key), `unknown placement "${key}"`);
 		https(value?.url, `placements.${key}.url`);
+		if (value.text !== undefined) localized(value.text, `placements.${key}.text`);
+		for (const field of Object.keys(value)) {
+			check(field === "url" || field === "text", `unknown field "placements.${key}.${field}"`);
+		}
 	}
 	const sponsor = {
 		id: source.id,
@@ -60,7 +67,6 @@ async function readSponsor(root, folder, includeDrafts) {
 		startsAt: source.startsAt,
 		endsAt: source.endsAt,
 		tagline: localized(source.tagline, "tagline"),
-		...(source.offer ? { offer: localized(source.offer, "offer") } : {}),
 		icon: await image(dir, "icon", MAX_ICON_BYTES),
 		logo: {
 			light: await image(dir, "logo-light", MAX_LOGO_BYTES),
@@ -69,7 +75,8 @@ async function readSponsor(root, folder, includeDrafts) {
 		placements,
 		...(source.provider ? { provider: provider(source.provider) } : {}),
 	};
-	return source.draft && !includeDrafts ? null : sponsor;
+	if (source.draft && !includeDrafts) return null;
+	return { sponsor, order: source.order ?? Number.MAX_SAFE_INTEGER, startsAt };
 }
 
 function provider(source) {

@@ -78,3 +78,30 @@ test("refuses a missing or oversized icon", async (t) => {
 test("refuses a missing dark logo", async (t) => {
 	await assert.rejects(build(t, VALID, { files: { "logo-dark.svg": null } }), /logo-dark/);
 });
+
+test("puts explicit order first, then the earliest start", async (t) => {
+	const root = await mkdtemp(join(tmpdir(), "sponsors-"));
+	t.after(() => rm(root, { recursive: true, force: true }));
+	const sources = [
+		{ id: "a-late", startsAt: "2027-01-20T00:00:00+08:00" },
+		{ id: "b-early", startsAt: "2027-01-05T00:00:00+08:00" },
+		{ id: "c-second", order: 2 },
+		{ id: "d-first", order: 1 },
+	];
+	for (const source of sources) {
+		await mkdir(join(root, source.id));
+		await writeFile(join(root, source.id, "sponsor.json"), JSON.stringify({ ...VALID, ...source }));
+		for (const name of ["icon", "logo-light", "logo-dark"]) await writeFile(join(root, source.id, `${name}.svg`), SVG);
+	}
+	const { sponsors } = await buildSponsors(root);
+	assert.deepEqual(sponsors.map((sponsor) => sponsor.id), ["d-first", "c-second", "b-early", "a-late"]);
+	assert.equal("order" in sponsors[0], false);
+	await assert.rejects(build(t, { ...VALID, order: "1" }), /order/);
+});
+
+test("a place can have its own text, in both languages", async (t) => {
+	const place = (text) => ({ ...VALID, placements: { welcome: { url: "https://acme.test", text } } });
+	const text = { zh: "提示里的话", en: "Notice text" };
+	assert.deepEqual((await build(t, place(text))).sponsors[0].placements.welcome.text, text);
+	await assert.rejects(build(t, place({ zh: "只有中文" })), /placements\.welcome\.text\.en/);
+});
