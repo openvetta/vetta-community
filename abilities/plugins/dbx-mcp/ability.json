@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "type": "plugin",
+  "slug": "dbx-mcp",
+  "version": "0.1.0",
+  "icon": "icon.png",
+  "detail": {
+    "format": "markdown",
+    "path": "README.md"
+  }
+}

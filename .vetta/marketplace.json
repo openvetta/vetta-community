@@ -7,6 +7,48 @@
   "abilities": [
     {
       "type": "plugin",
+      "slug": "dbx-mcp",
+      "name": "DBX",
+      "description": "Let the agent query and change the databases you set up in DBX.",
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "author": "openvetta",
+      "trust": "official",
+      "detail": {
+        "meta": [
+          {
+            "key": "repository",
+            "value": "https://github.com/openvetta/plugins"
+          }
+        ],
+        "i18n": {
+          "zh": {
+            "name": "DBX",
+            "description": "让 Agent 查询和修改你在 DBX 里配置的数据库。"
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/dbx-mcp"
+      },
+      "releases": [
+        {
+          "version": "0.1.0",
+          "minAppVersion": "0.6.79",
+          "pluginApiVersion": "^2.0.0",
+          "permissions": [
+            "agent.mcp.control"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/openvetta/plugins/releases/download/dbx-mcp-v0.1.0/dbx-mcp-0.1.0.vettapkg",
+            "sha256": "6e9ad8efbedacbc5699bfc0353f5bf570e5646eb305d2d0edde3fb3c11ed91ac"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
       "slug": "saved-prompts",
       "name": "Saved Prompts",
       "description": "Keep the prompts you use often, and drop them into the composer in two clicks.",
@@ -60,5 +102,5 @@
     }
   ],
   "blocked": [],
-  "marketplaceVersion": "20261230.0249-ac4ee21bfb92"
+  "marketplaceVersion": "20261230.0643-3d250f9f3142"
 }
