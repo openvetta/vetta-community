@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "type": "plugin",
+  "slug": "docker-console",
+  "version": "0.2.0",
+  "icon": "icon.png",
+  "detail": {
+    "format": "markdown",
+    "path": "README.md"
+  }
+}

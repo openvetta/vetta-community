@@ -54,6 +54,71 @@
     },
     {
       "type": "plugin",
+      "slug": "docker-console",
+      "name": "Docker",
+      "description": "See every container live, find out why one broke, and let your agent run Docker within limits you set.",
+      "version": "0.2.0",
+      "license": "Apache-2.0",
+      "author": "openvetta",
+      "trust": "official",
+      "category": "Development",
+      "categoryI18n": {
+        "zh": "开发",
+        "en": "Development"
+      },
+      "detail": {
+        "meta": [
+          {
+            "key": "repository",
+            "value": "https://github.com/openvetta/plugins"
+          }
+        ],
+        "i18n": {
+          "zh": {
+            "name": "Docker",
+            "description": "实时看清每个容器，查出它为什么出问题，并在你划定的范围内让 Agent 接手 Docker。"
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/docker-console"
+      },
+      "releases": [
+        {
+          "version": "0.2.0",
+          "minAppVersion": "0.6.79",
+          "pluginApiVersion": "^2.23.0",
+          "permissions": [
+            "ui.slot.workspace-view",
+            "ui.slot.activity-tab",
+            "ui.slot.message",
+            "agent.command.run",
+            "agent.command.spawn",
+            "agent.session.read",
+            "agent.session.write",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.hooks.register",
+            "agent.hookHandler.execute",
+            "agent.skills.control",
+            "ai.complete",
+            "storage.read",
+            "storage.write",
+            "notifications.system",
+            "shell.openExternal"
+          ],
+          "commands": [
+            "docker"
+          ],
+          "artifact": {
+            "url": "https://github.com/openvetta/plugins/releases/download/docker-console-v0.2.0/docker-console-0.2.0.vettapkg",
+            "sha256": "ea3cbc2b8522d875702b5981d63b98332c15bb3de553d64b25fceddd07d76634"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
       "slug": "saved-prompts",
       "name": "Saved Prompts",
       "description": "Keep the prompts you use often, and drop them into the composer in two clicks.",
@@ -107,5 +172,5 @@
     }
   ],
   "blocked": [],
-  "marketplaceVersion": "20261230.0654-b62c04b9a220"
+  "marketplaceVersion": "20261230.0726-606d0408838d"
 }
