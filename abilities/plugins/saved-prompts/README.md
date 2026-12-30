@@ -1,6 +1,6 @@
 # Vetta plugins
 
-Plugins for [Vetta](https://github.com/openvetta/openvetta) made by the Vetta team. Each one has its own folder and is released on its own. Find them on the Abilities page in Vetta.
+Plugins for [Vetta](https://github.com/openvetta/open-vetta) made by the Vetta team. Each one has its own folder and is released on its own. Find them on the Abilities page in Vetta.
 
 Vetta 团队做的插件。每个插件一个目录，各自发布，在 Vetta 的能力页里就能找到。
 
@@ -10,9 +10,9 @@ Vetta 团队做的插件。每个插件一个目录，各自发布，在 Vetta �
 
 ## Make your own / 做一个自己的插件
 
-You do not need a pull request here. Tag your own public repository `vetta-plugin` and attach the `.vettapkg` to a release. See [vetta-community](https://github.com/openvetta/vetta-community).
+You do not need a pull request here: plugins are published from your own repository. See [Make and publish a Vetta plugin](https://github.com/openvetta/vetta-community/blob/main/plugins/DEVELOPING.md).
 
-不用给这里提 PR。给自己的公开仓库打上 `vetta-plugin` topic，在 Release 里附上 `.vettapkg` 就会被收录，详见 [vetta-community](https://github.com/openvetta/vetta-community)。
+不用给这里提 PR，插件从你自己的仓库发布，见[开发并发布 Vetta 插件](https://github.com/openvetta/vetta-community/blob/main/plugins/DEVELOPING.zh-CN.md)。
 
 ## Release / 发布
 
