@@ -9,7 +9,13 @@
     "en": "One API key for the world's leading models"
   },
   "placements": {
-    "provider-card": { "url": "https://modelgo.ai/?utm_source=openvetta&utm_medium=sponsorship&utm_campaign=app&utm_adgroup=provider-card" },
+    "provider-card": {
+      "url": "https://modelgo.ai/?utm_source=openvetta&utm_medium=sponsorship&utm_campaign=app&utm_adgroup=provider-card",
+      "text": {
+        "zh": "ModelGo 是面向开发者、团队和企业的 AI 模型聚合平台。使用一个 API Key，即可调用 Claude、GPT、Gemini、DeepSeek 等模型，以及图片、语音和视频生成模型。平台兼容 OpenAI、Anthropic 和 Gemini 协议，支持逐笔查询调用费用、查看用量趋势和设置消费上限。\n🎁 注册即享 5 折 DeepSeek V4.1 Flash 1214 最新版，首充最高享 25 美元奖励！",
+        "en": "ModelGo is an AI model platform for developers, teams and businesses. One API key gives you Claude, GPT, Gemini, DeepSeek and more, plus image, speech and video generation models. It is compatible with the OpenAI, Anthropic and Gemini protocols, and lets you check the cost of every call, follow usage trends and set spending limits.\n🎁 Sign up for 50% off the latest DeepSeek V4.1 Flash 1214, and get up to $25 in bonus credit on your first top-up!"
+      }
+    },
     "update": { "url": "https://modelgo.ai/?utm_source=openvetta&utm_medium=sponsorship&utm_campaign=app&utm_adgroup=update" },
     "welcome": { "url": "https://modelgo.ai/?utm_source=openvetta&utm_medium=sponsorship&utm_campaign=app&utm_adgroup=welcome" },
     "homepage": { "url": "https://modelgo.ai/?utm_source=openvetta&utm_medium=sponsorship&utm_campaign=website&utm_adgroup=homepage" }
