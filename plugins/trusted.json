@@ -1,3 +1,10 @@
 {
-  "repositories": []
+  "repositories": [
+    {
+      "id": 1517477041,
+      "repo": "openvetta/plugins",
+      "level": "official",
+      "categories": { "saved-prompts": "Productivity" }
+    }
+  ]
 }
