@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { trustLevel } from "./config.mjs";
+import { CATEGORIES, officialCategory, trustLevel } from "./config.mjs";
 import { TransientError } from "./github.mjs";
 import { inspectPackage } from "./package.mjs";
 
@@ -75,7 +75,7 @@ export function absoluteLinks(markdown, repository) {
 		.replace(/(<img\b[^>]*?\ssrc=")([^"]+)(")/gi, (_all, head, target, tail) => `${head}${resolve(target, "raw")}${tail}`);
 }
 
-function toAbility({ asset, presentation, repository, level }) {
+function toAbility({ asset, presentation, repository, level, category }) {
 	const i18n = Object.fromEntries(Object.entries(presentation.i18n).filter(([language]) => language !== "en"));
 	return {
 		type: "plugin",
@@ -87,6 +87,7 @@ function toAbility({ asset, presentation, repository, level }) {
 		// The account GitHub vouches for, not the name the package gives itself.
 		author: repository.owner,
 		...(level ? { trust: level } : {}),
+		...(category ? { category, categoryI18n: CATEGORIES[category] } : {}),
 		detail: {
 			meta: [{ key: "repository", value: `https://github.com/${repository.repo}` }],
 			...(Object.keys(i18n).length > 0 ? { i18n } : {}),
@@ -216,7 +217,7 @@ export async function buildIndex({ repositories, previous = EMPTY_STATE, config,
 				}
 			}
 			state.presentations[selected.key] = presentation;
-			const ability = toAbility({ asset: selected.asset, presentation, repository, level });
+			const ability = toAbility({ asset: selected.asset, presentation, repository, level, category: officialCategory(config, repository.id, pluginId) });
 			abilities.push(ability);
 			for (const [path, content] of toFiles(ability, presentation, repository)) files.set(path, content);
 			lines.listed.push({ plugin: pluginId, version: ability.version });

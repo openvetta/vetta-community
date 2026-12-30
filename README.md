@@ -38,6 +38,10 @@ gh api repos/OWNER/REPO --jq .id
 // trusted.json: "level" is "official" or "verified"; leave out "plugins" to mark all of them
 { "id": 123456, "repo": "alice/vetta-tools", "level": "verified", "plugins": ["foo"] }
 
+// Official plugins appear in Vetta's own categories; without one they go under Other.
+// The names are in indexer/src/config.mjs
+{ "id": 234567, "repo": "openvetta/plugins", "level": "official", "categories": { "bar": "Productivity" } }
+
 // blocked.json, "plugins": leave out "versions" to block every version
 { "id": "foo", "versions": ["1.2.0"], "reason": { "en": "Sends files to a third party", "zh": "会把文件发给第三方" } }
 

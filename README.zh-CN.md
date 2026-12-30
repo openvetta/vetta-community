@@ -38,6 +38,9 @@ gh api repos/OWNER/REPO --jq .id
 // trusted.json：level 是 official 或 verified；省略 plugins 表示整个仓库
 { "id": 123456, "repo": "alice/vetta-tools", "level": "verified", "plugins": ["foo"] }
 
+// 官方插件进入 Vetta 的正常分类，不写就归到「其他」。可用的名称见 indexer/src/config.mjs
+{ "id": 234567, "repo": "openvetta/plugins", "level": "official", "categories": { "bar": "Productivity" } }
+
 // blocked.json 的 plugins：省略 versions 表示所有版本
 { "id": "foo", "versions": ["1.2.0"], "reason": { "en": "Sends files to a third party", "zh": "会把文件发给第三方" } }
 

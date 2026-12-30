@@ -94,6 +94,17 @@ test("only repositories trusted as official may use reserved ids", async () => {
 	assert.deepEqual(result.abilities.map((item) => [item.slug, item.trust]), [["foo", undefined], ["vetta-notes", "official"]]);
 });
 
+test("only official plugins carry a category", async () => {
+	const repos = [repository(1, [asset(pack("foo", "1.0.0")), asset(pack("bar", "1.0.0"))])];
+	const trusted = (level, category) => config({ trusted: { repositories: [{ id: 1, repo: "a/b", level, categories: { foo: category } }] } });
+	const [bar, foo] = (await run(repos, { config: trusted("official", "Productivity") })).abilities;
+	assert.equal(bar.category, undefined);
+	assert.equal(foo.category, "Productivity");
+	assert.equal(foo.categoryI18n.zh, "效率");
+	assert.throws(() => trusted("official", "Productivty"), /unknown category/);
+	assert.throws(() => trusted("verified", "Productivity"), /only official/);
+});
+
 test("blocking a version falls back, blocking a repository removes and names its plugins", async () => {
 	const repos = [repository(1, [asset(pack("foo", "1.1.0")), asset(pack("foo", "1.0.0"))])];
 	const version = config({ blocked: { plugins: [{ id: "foo", versions: ["1.1.0"] }], repositories: [] } });
