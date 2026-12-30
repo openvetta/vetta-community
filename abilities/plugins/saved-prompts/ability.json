@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "type": "plugin",
   "slug": "saved-prompts",
-  "version": "0.1.0",
-  "icon": "icon.svg",
+  "version": "0.1.1",
+  "icon": "icon.png",
   "detail": {
     "format": "markdown",
     "path": "README.md"

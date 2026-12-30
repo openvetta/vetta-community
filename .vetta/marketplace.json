@@ -10,7 +10,7 @@
       "slug": "saved-prompts",
       "name": "Saved Prompts",
       "description": "Keep the prompts you use often, and drop them into the composer in two clicks.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "license": "Apache-2.0",
       "author": "openvetta",
       "trust": "official",
@@ -38,7 +38,7 @@
       },
       "releases": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "minAppVersion": "0.6.79",
           "pluginApiVersion": "^2.23.0",
           "permissions": [
@@ -52,13 +52,13 @@
           ],
           "commands": [],
           "artifact": {
-            "url": "https://github.com/openvetta/plugins/releases/download/saved-prompts-v0.1.0/saved-prompts-0.1.0.vettapkg",
-            "sha256": "1d12d41f851eb9049373830c49d9ba928a85fc958cd60437b893acf68c27f365"
+            "url": "https://github.com/openvetta/plugins/releases/download/saved-prompts-v0.1.1/saved-prompts-0.1.1.vettapkg",
+            "sha256": "6019cdf7e4cfb5c44d459a668dc1fb8709e8392971e6c30d43de2535467b2a97"
           }
         }
       ]
     }
   ],
   "blocked": [],
-  "marketplaceVersion": "20261230.0248-888155cdad8f"
+  "marketplaceVersion": "20261230.0249-ac4ee21bfb92"
 }
