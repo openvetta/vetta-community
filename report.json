@@ -9,6 +9,10 @@
 			{
 				"plugin": "dbx-mcp",
 				"version": "0.1.0"
+			},
+			{
+				"plugin": "docker-console",
+				"version": "0.2.0"
 			}
 		],
 		"problems": []
