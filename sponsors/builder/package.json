@@ -1,0 +1,9 @@
+{
+  "name": "vetta-sponsors-builder",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/main.mjs",
+    "test": "node --test"
+  }
+}

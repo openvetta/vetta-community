@@ -1,0 +1,48 @@
+# Publishes the sponsors Vetta and the website show. The result lives on `sponsors-index`,
+# which is all they download; start and end dates are applied where it is shown.
+name: sponsors-index
+
+on:
+  push:
+    branches: [main]
+    paths: ["sponsors/**", ".github/workflows/sponsors-index.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sponsors-index
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Open the generated branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin sponsors-index > /dev/null; then
+            git fetch --depth=1 origin sponsors-index
+            git worktree add -B sponsors-index "$RUNNER_TEMP/sponsors-index" FETCH_HEAD
+          else
+            git worktree add --orphan -b sponsors-index "$RUNNER_TEMP/sponsors-index"
+          fi
+      - run: node sponsors/builder/src/main.mjs --out "$RUNNER_TEMP/sponsors-index/index.json"
+      - name: Publish
+        run: |
+          cd "$RUNNER_TEMP/sponsors-index"
+          git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m "chore: update sponsors-index"
+          git push -q origin sponsors-index
