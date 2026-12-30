@@ -115,6 +115,8 @@ test("blocking a version falls back, blocking a repository removes and names its
 	const second = await run(repos, { config: all, previous: first.state });
 	assert.deepEqual(listed(second), []);
 	assert.deepEqual(second.blocked, [{ slug: "foo", reason: { en: "bad" } }]);
+	assert.deepEqual(createManifest(second).manifest.blockedRepositories, [{ id: 1, repository: "a/b", reason: { en: "bad" } }]);
+	assert.equal("blockedRepositories" in createManifest(first).manifest, false);
 });
 
 test("one repository cannot take more than twenty ids", async () => {

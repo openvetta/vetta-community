@@ -138,6 +138,13 @@ function blockList(config, owners) {
 	return list.sort((a, b) => a.slug.localeCompare(b.slug, "en"));
 }
 
+/** The app also installs straight from a repository address, where the plugin id may never have been listed. */
+function blockedRepositories(config) {
+	return [...config.blockedRepositories.values()]
+		.map(({ id, repo, reason }) => ({ id, repository: repo, ...(reason ? { reason } : {}) }))
+		.sort((a, b) => a.id - b.id);
+}
+
 /**
  * One pass over every tagged repository. A plugin that cannot be listed is reported and left out;
  * it never affects its neighbours.
@@ -225,11 +232,11 @@ export async function buildIndex({ repositories, previous = EMPTY_STATE, config,
 	}
 	// A repository GitHub no longer returns keeps its ids: handing them on would hand over its users too.
 	abilities.sort((a, b) => a.slug.localeCompare(b.slug, "en"));
-	return { abilities, blocked: blockList(config, owners), files, state, report };
+	return { abilities, blocked: blockList(config, owners), blockedRepositories: blockedRepositories(config), files, state, report };
 }
 
 /** The client only downloads an index whose version changed, and rejects changed content under an old one. */
-export function createManifest({ abilities, blocked, files, previousVersion, now = new Date() }) {
+export function createManifest({ abilities, blocked, blockedRepositories = [], files, previousVersion, now = new Date() }) {
 	const content = {
 		schemaVersion: 3,
 		name: "vetta-community",
@@ -238,6 +245,7 @@ export function createManifest({ abilities, blocked, files, previousVersion, now
 		minAppVersion: MIN_APP_VERSION,
 		abilities,
 		blocked,
+		...(blockedRepositories.length > 0 ? { blockedRepositories } : {}),
 	};
 	const hash = createHash("sha256").update(JSON.stringify(content));
 	for (const [path, data] of [...files].sort(([a], [b]) => (a < b ? -1 : 1))) hash.update(`\0${path}\0`).update(data);
