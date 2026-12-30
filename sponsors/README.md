@@ -18,7 +18,7 @@ Pictures can be SVG or PNG, up to 64 KB for logos and 8 KB for the icon. See [`m
 - `startsAt` and `endsAt` need a UTC offset. A sponsor disappears by itself when it ends.
 - `order` is optional, a whole number, lowest first. Sponsors without it follow, earliest start first. Every place except `welcome` uses this order.
 - A sponsor is only shown in the `placements` it lists: `provider-card` is the sponsored providers section in model settings, `update` the update dialog, `welcome` a one-time notice on the new session page, `homepage` the website. `welcome` lists up to three sponsors together in random order and introduces the rest on the next launch.
-- `tagline` is the default one-line description. To say something else in one place, such as a promotion, add a `text` there in both languages. `provider-card` wraps and is never cut off, so a long introduction fits there, with `\n` for line breaks. Keep the others to one short line. The website only shows the logo.
+- `tagline` is the default one-line description. To say something else in one place, such as a promotion, add a `text` there in both languages. `provider-card` wraps and is never cut off, so a long introduction fits there, with `\n` for line breaks. Keep the others to one short line. The website shows it next to the logo.
 
 ```json
 "placements": {
