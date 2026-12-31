@@ -19,6 +19,15 @@
         "zh": "开发",
         "en": "Development"
       },
+      "categories": [
+        {
+          "id": "Development",
+          "i18n": {
+            "zh": "开发",
+            "en": "Development"
+          }
+        }
+      ],
       "detail": {
         "meta": [
           {
@@ -66,6 +75,15 @@
         "zh": "开发",
         "en": "Development"
       },
+      "categories": [
+        {
+          "id": "Development",
+          "i18n": {
+            "zh": "开发",
+            "en": "Development"
+          }
+        }
+      ],
       "detail": {
         "meta": [
           {
@@ -131,6 +149,15 @@
         "zh": "效率",
         "en": "Productivity"
       },
+      "categories": [
+        {
+          "id": "Productivity",
+          "i18n": {
+            "zh": "效率",
+            "en": "Productivity"
+          }
+        }
+      ],
       "detail": {
         "meta": [
           {
@@ -184,6 +211,15 @@
         "zh": "开发",
         "en": "Development"
       },
+      "categories": [
+        {
+          "id": "Development",
+          "i18n": {
+            "zh": "开发",
+            "en": "Development"
+          }
+        }
+      ],
       "detail": {
         "meta": [
           {
@@ -236,5 +272,5 @@
     }
   ],
   "blocked": [],
-  "marketplaceVersion": "20261231.0555-0422f8cd3e12"
+  "marketplaceVersion": "20261231.0632-a513bdad42ea"
 }
