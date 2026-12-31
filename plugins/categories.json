@@ -1,0 +1,18 @@
+{
+  "categories": {
+    "Productivity": { "zh": "效率", "en": "Productivity" },
+    "Development": { "zh": "开发", "en": "Development" },
+    "Design": { "zh": "设计", "en": "Design" },
+    "Documents": { "zh": "文档", "en": "Documents" },
+    "Browser": { "zh": "浏览器", "en": "Browser" },
+    "Research": { "zh": "研究", "en": "Research" },
+    "Appearance": { "zh": "外观", "en": "Appearance" },
+    "Support": { "zh": "支持", "en": "Support" }
+  },
+  "overrides": {
+    "saved-prompts": ["Productivity"],
+    "dbx-mcp": ["Development"],
+    "docker-console": ["Development"],
+    "vercel-console": ["Development"]
+  }
+}

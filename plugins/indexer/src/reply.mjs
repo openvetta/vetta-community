@@ -15,15 +15,23 @@ export function renderReply(repo, report) {
 	if (!entry)
 		return `读不到 \`${escape(repo)}\`，请确认地址没写错、仓库是公开的。\n\n\`${escape(repo)}\` could not be read. Check the address and that the repository is public.`;
 	const lines = [];
+	const addReasons = (items) => {
+		for (const item of items) {
+			const name = item.plugin ?? item.package;
+			lines.push(`- ${name ? `\`${escape(name)}\`: ` : ""}${escape(item.reason)}`);
+		}
+	};
 	if (entry.listed.length > 0) {
 		lines.push("已收录 / Listed:", "", ...entry.listed.map((item) => `- \`${escape(item.plugin)}\` ${escape(item.version)}`), "");
 	}
 	if (entry.problems.length > 0) {
 		lines.push("未收录 / Not listed:", "");
-		for (const item of entry.problems) {
-			const name = item.plugin ?? item.package;
-			lines.push(`- ${name ? `\`${escape(name)}\`: ` : ""}${escape(item.reason)}`);
-		}
+		addReasons(entry.problems);
+		lines.push("");
+	}
+	if (entry.notes?.length > 0) {
+		lines.push("提示 / Notes:", "");
+		addReasons(entry.notes);
 	}
 	return lines.join("\n").trim();
 }

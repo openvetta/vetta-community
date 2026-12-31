@@ -38,6 +38,7 @@ npx vetta-plugin-cli watch   # 之后改完代码自动更新
 - 只申请用到的权限，`pluginApiVersion` 写实际需要的最低版本。
 - 用 Vetta 自己的组件（`@vetta-org/ui`）和主题色，深色和浅色都看一遍。
 - 界面文字放进 `locales/en.json` 和 `locales/zh.json`。
+- 在 `plugin.json` 里选分类，最多 2 个，例如 `"categories": ["Design"]`。只能用 [categories.json](categories.json) 里的名称，其他的会被忽略；想加新分类请[提 issue](https://github.com/openvetta/vetta-community/issues/new)。
 - 运行 `npm run check`、`npm run build`、`npm run pack` 和 `npm run validate`。
 
 [常用提示词](https://github.com/openvetta/plugins/tree/main/saved-prompts)是一个完整的小例子：有页面、侧边面板和输入框按钮，也有测试。

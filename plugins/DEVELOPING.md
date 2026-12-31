@@ -38,6 +38,7 @@ Before publishing:
 - Ask only for the permissions you use, and set `pluginApiVersion` to the lowest version you need.
 - Use Vetta's own components (`@vetta-org/ui`) and theme colors, and look at it in light and dark mode.
 - Put user-facing text in `locales/en.json` and `locales/zh.json`.
+- Pick up to 2 categories in `plugin.json`, such as `"categories": ["Design"]`. Only the names in [categories.json](categories.json) count, others are ignored. To suggest a new one, [open an issue](https://github.com/openvetta/vetta-community/issues/new).
 - Run `npm run check`, `npm run build`, `npm run pack` and `npm run validate`.
 
 [Saved Prompts](https://github.com/openvetta/plugins/tree/main/saved-prompts) is a small, complete example: a page, a side panel and a composer button, with tests.
