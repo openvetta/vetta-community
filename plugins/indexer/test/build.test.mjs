@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import AdmZip from "adm-zip";
 import { absoluteLinks, assertPlausible, buildIndex, createManifest } from "../src/build.mjs";
-import { parseConfig } from "../src/config.mjs";
+import { loadConfig, parseConfig } from "../src/config.mjs";
 import { TransientError } from "../src/github.mjs";
 import { inspectPackage } from "../src/package.mjs";
 
@@ -39,10 +40,17 @@ function repository(id, assets, extra = {}) {
 	};
 }
 
+const CATEGORIES = {
+	categories: {
+		Development: { zh: "开发", en: "Development" }, Design: { zh: "设计", en: "Design" }, Browser: { zh: "浏览器", en: "Browser" },
+	},
+	overrides: {},
+};
+
 function config(overrides = {}) {
 	return parseConfig({
 		trusted: { repositories: [] }, blocked: { plugins: [], repositories: [] },
-		reserved: { ids: ["feishu"], prefixes: ["vetta-"] }, ...overrides,
+		reserved: { ids: ["feishu"], prefixes: ["vetta-"] }, categories: CATEGORIES, ...overrides,
 	});
 }
 
@@ -94,15 +102,39 @@ test("only repositories trusted as official may use reserved ids", async () => {
 	assert.deepEqual(result.abilities.map((item) => [item.slug, item.trust]), [["foo", undefined], ["vetta-notes", "official"]]);
 });
 
-test("only official plugins carry a category", async () => {
-	const repos = [repository(1, [asset(pack("foo", "1.0.0")), asset(pack("bar", "1.0.0"))])];
-	const trusted = (level, category) => config({ trusted: { repositories: [{ id: 1, repo: "a/b", level, categories: { foo: category } }] } });
-	const [bar, foo] = (await run(repos, { config: trusted("official", "Productivity") })).abilities;
+test("authors choose from our categories, and anything else costs only that category", async () => {
+	const categories = ["design", "Hacking", "Design", "Development", "Browser"];
+	const result = await run([repository(1, [asset(pack("foo", "1.0.0", { manifest: { categories } })), asset(pack("bar", "1.0.0", { manifest: { categories: "Design" } }))])]);
+	const [bar, foo] = result.abilities;
+	assert.equal("categories" in bar, false);
+	assert.deepEqual(foo.categories, [{ id: "Design", i18n: { zh: "设计", en: "Design" } }, { id: "Development", i18n: { zh: "开发", en: "Development" } }]);
+	assert.equal(foo.category, "Design");
+	assert.equal(foo.categoryI18n.zh, "设计");
+	assert.deepEqual(result.report[1].problems, []);
+	assert.deepEqual(result.report[1].notes.map((note) => /"(.+)"/.exec(note.reason)[1]), ["Hacking", "Browser"]);
+});
+
+test("a category added later reaches plugins that were already read", async () => {
+	const repos = [repository(1, [asset(pack("foo", "1.0.0", { manifest: { categories: ["Music"] } }))])];
+	const first = await run(repos);
+	assert.equal(first.abilities[0].category, undefined);
+	const music = config({ categories: { categories: { Music: { zh: "音乐", en: "Music" } }, overrides: {} } });
+	const second = await run(repos, { config: music, previous: first.state, download: async () => assert.fail("downloaded again") });
+	assert.equal(second.abilities[0].category, "Music");
+});
+
+test("our choice of categories replaces the author's", async () => {
+	const repos = [repository(1, ["foo", "bar"].map((id) => asset(pack(id, "1.0.0", { manifest: { categories: ["Development"] } }))))];
+	const overriding = (overrides) => config({ categories: { ...CATEGORIES, overrides } });
+	const [bar, foo] = (await run(repos, { config: overriding({ foo: ["Design"], bar: [] }) })).abilities;
+	assert.equal(foo.category, "Design");
 	assert.equal(bar.category, undefined);
-	assert.equal(foo.category, "Productivity");
-	assert.equal(foo.categoryI18n.zh, "效率");
-	assert.throws(() => trusted("official", "Productivty"), /unknown category/);
-	assert.throws(() => trusted("verified", "Productivity"), /only official/);
+	assert.throws(() => overriding({ foo: ["Desing"] }), /unknown category/);
+	assert.throws(() => overriding({ foo: "Design" }), /needs a list/);
+});
+
+test("the files in this repository are valid", () => {
+	assert.ok(loadConfig(fileURLToPath(new URL("../..", import.meta.url))).trust.size > 0);
 });
 
 test("blocking a version falls back, blocking a repository removes and names its plugins", async () => {

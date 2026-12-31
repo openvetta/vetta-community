@@ -36,5 +36,8 @@ test("replies name what was listed and what was not", () => {
 	const reply = renderReply("alice/tools", report);
 	assert.match(reply, /`foo` 1\.0\.0/);
 	assert.doesNotMatch(reply, /@someone/);
+	const noted = renderReply("a/b", { 1: { repo: "a/b", listed: [{ plugin: "foo", version: "1.0.0" }], problems: [], notes: [{ plugin: "foo", reason: "category ignored" }] } });
+	assert.match(noted, /Notes:\n\n- `foo`: category ignored/);
+	assert.doesNotMatch(noted, /Not listed/);
 	assert.match(renderReply("bob/none", report), /could not be read/);
 });

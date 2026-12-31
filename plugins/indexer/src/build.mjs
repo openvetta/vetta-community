@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { CATEGORIES, officialCategory, trustLevel } from "./config.mjs";
+import { MAX_CATEGORIES_PER_PLUGIN, pluginCategories, trustLevel } from "./config.mjs";
 import { TransientError } from "./github.mjs";
 import { inspectPackage } from "./package.mjs";
 
@@ -75,7 +75,7 @@ export function absoluteLinks(markdown, repository) {
 		.replace(/(<img\b[^>]*?\ssrc=")([^"]+)(")/gi, (_all, head, target, tail) => `${head}${resolve(target, "raw")}${tail}`);
 }
 
-function toAbility({ asset, presentation, repository, level, category }) {
+function toAbility({ asset, presentation, repository, level, categories }) {
 	const i18n = Object.fromEntries(Object.entries(presentation.i18n).filter(([language]) => language !== "en"));
 	return {
 		type: "plugin",
@@ -87,7 +87,8 @@ function toAbility({ asset, presentation, repository, level, category }) {
 		// The account GitHub vouches for, not the name the package gives itself.
 		author: repository.owner,
 		...(level ? { trust: level } : {}),
-		...(category ? { category, categoryI18n: CATEGORIES[category] } : {}),
+		// Released versions of Vetta read the single category and ignore the list.
+		...(categories.length > 0 ? { category: categories[0].id, categoryI18n: categories[0].i18n, categories } : {}),
 		detail: {
 			meta: [{ key: "repository", value: `https://github.com/${repository.repo}` }],
 			...(Object.keys(i18n).length > 0 ? { i18n } : {}),
@@ -162,7 +163,7 @@ export async function buildIndex({ repositories, previous = EMPTY_STATE, config,
 		(a, b) => rank(a) - rank(b) || a.createdAt.localeCompare(b.createdAt) || a.id - b.id,
 	);
 	for (const repository of ordered) {
-		const lines = { repo: repository.repo, listed: [], problems: [] };
+		const lines = { repo: repository.repo, listed: [], problems: [], notes: [] };
 		report[repository.id] = lines;
 		if (!repository.eligible) {
 			lines.problems.push({ reason: "the repository must be public, not archived, not a fork, and carry the vetta-plugin topic" });
@@ -224,7 +225,13 @@ export async function buildIndex({ repositories, previous = EMPTY_STATE, config,
 				}
 			}
 			state.presentations[selected.key] = presentation;
-			const ability = toAbility({ asset: selected.asset, presentation, repository, level, category: officialCategory(config, repository.id, pluginId) });
+			const { categories: ids, ignored } = pluginCategories(config, pluginId, selected.asset.categories);
+			for (const { name, reason } of ignored) {
+				const why = reason === "limit" ? `only the first ${MAX_CATEGORIES_PER_PLUGIN} categories count` : `use one of ${Object.keys(config.categories).join(", ")}`;
+				lines.notes.push({ plugin: pluginId, reason: `category "${name}" was ignored; ${why}` });
+			}
+			const categories = ids.map((id) => ({ id, i18n: config.categories[id] }));
+			const ability = toAbility({ asset: selected.asset, presentation, repository, level, categories });
 			abilities.push(ability);
 			for (const [path, content] of toFiles(ability, presentation, repository)) files.set(path, content);
 			lines.listed.push({ plugin: pluginId, version: ability.version });

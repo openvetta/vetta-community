@@ -84,13 +84,21 @@ function readIcon(archive, icon) {
 	return data ? { extension, base64: data.toString("base64") } : undefined;
 }
 
+/** The author's own words, which the SDK does not know about. They are checked against our list on every run. */
+function readCategories(value) {
+	if (!Array.isArray(value)) return [];
+	return value.filter((item) => typeof item === "string" && item.trim()).slice(0, 10).map((item) => clip(item, 40));
+}
+
 /** Reads what the index needs from a `.vettapkg`. Nothing in the package is ever run or written to disk. */
 export function inspectPackage(buffer) {
 	const archive = new AdmZip(buffer);
 	if (archive.getEntries().length > MAX_ENTRIES) throw new Error("the package has too many files");
 	const raw = readEntry(archive, "plugin.json", MAX_JSON_BYTES);
 	if (!raw) throw new Error("the package has no plugin.json at its root");
-	const manifest = parsePluginManifest(JSON.parse(raw.toString("utf8")));
+	const source = JSON.parse(raw.toString("utf8"));
+	const manifest = parsePluginManifest(source);
+	const categories = readCategories(source.categories);
 	if (!SLUG.test(manifest.id)) throw new Error(`plugin id "${manifest.id}" may only use lowercase letters, digits and dashes`);
 	if (!STABLE_VERSION.test(manifest.version)) throw new Error(`version "${manifest.version}" is not a stable x.y.z version`);
 	if (!API_RANGE.test(manifest.pluginApiVersion ?? ""))
@@ -102,6 +110,7 @@ export function inspectPackage(buffer) {
 		pluginApiVersion: manifest.pluginApiVersion,
 		permissions: [...(manifest.permissions ?? [])],
 		commands: [...(manifest.commands ?? [])],
+		...(categories.length > 0 ? { categories } : {}),
 		presentation: {
 			...readTexts(manifest, readLocales(archive)),
 			icon: readIcon(archive, manifest.icon),
