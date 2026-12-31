@@ -179,6 +179,11 @@
       "license": "Apache-2.0",
       "author": "openvetta",
       "trust": "official",
+      "category": "Development",
+      "categoryI18n": {
+        "zh": "开发",
+        "en": "Development"
+      },
       "detail": {
         "meta": [
           {
@@ -231,5 +236,5 @@
     }
   ],
   "blocked": [],
-  "marketplaceVersion": "20261230.0910-0c5f20ca3f44"
+  "marketplaceVersion": "20261231.0555-0422f8cd3e12"
 }
